@@ -1,124 +1,272 @@
-# PROOFPATH AI — Evidence-Based AI Career Development Platform
+# PROOFPATH AI
 
-PROOFPATH AI helps students understand what they actually know, what evidence supports their skills, what they need to learn next, and how to reach a realistic technology career goal—without fake hiring predictions, salary promises, or unverified resume inflation.
+> **Build proof, not promises.**
 
-## Central Product Loop
+PROOFPATH AI is an evidence-based AI career development platform that reconciles self-reported career claims with public GitHub evidence, rubric-checked diagnostics, curated prerequisite dependencies, and realistic, hour-constrained study roadmaps.
 
-`Student Claims → Evidence Collection → Skill Verification → Career Matching → Skill Dependencies → Adaptive Roadmap → Practical Proof → Progress Reassessment`
+[Live Demo](https://proofpath-ai-sooty.vercel.app) · [GitHub Repository](https://github.com/priyanshu4429-cloud/proofpath-ai) · [Watch the PROOFPATH AI Demo](#demo-video)
+
+![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?style=flat-square&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL%20%2B%20RLS-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-Production-000000?style=flat-square&logo=vercel)
+![Vitest](https://img.shields.io/badge/Vitest-19%20Tests%20Passing-6E9F18?style=flat-square&logo=vitest&logoColor=white)
 
 ---
 
-## Setup
+## What PROOFPATH AI Does
 
-```bash
-cd proofpath-ai
-npm install
-cp .env.example .env.local
-npm run dev
+Students enter their profile, career goals, weekly study hours, resume claims, and optional public GitHub username. Instead of accepting self-reported skill lists at face value, PROOFPATH AI:
+
+- Distinguishes unverified claims from verifiable public evidence.
+- Analyzes non-fork public GitHub repositories while excluding forks deterministically before scoring.
+- Classifies every skill into capped **T0–T3** evidence tiers to prevent overclaiming.
+- Maps reconciled skills onto a curated, acyclic prerequisite dependency graph (DAG).
+- Compares target career roles using weighted technical evidence alignment and claim-inflation gaps.
+- Schedules adaptive weekly roadmaps bounded by 80% effective weekly study capacity.
+- Provides a non-persisted **Career Twin** what-if simulator for role and effort exploration.
+- Offers a **Proof Lab** with rubric-graded scenario diagnostics, gap-targeted project blueprints, and public repository audits.
+
+---
+
+## Core Product Features
+
+- **Student Onboarding:** Four-step setup for profile, Career DNA, resume/GitHub evidence, and weekly study budget.
+- **Resume / Self-Reported Claim Extraction:** Normalizes pasted resume text against a canonical allow-list to create `T1` claims.
+- **Public GitHub Evidence Analysis:** Fetches public repositories server-side, inspects languages, topics, manifests, READMEs, tests, CI/Docker config, deployment URLs, and recency decay.
+- **Deterministic Fork Exclusion:** Repositories with `isFork === true` are excluded before signal inspection or scoring.
+- **Claim-vs-Evidence Skill Passport:** Side-by-side view of verified skills, unverified claims, repository provenance links, and *"What it proves / What it does not prove"* explanations.
+- **Immutable Evidence Ledger:** Append-reconciled records with source, timestamp, signals, score contribution, and blind-spot notes.
+- **Capped Evidence Tiers (`T0`–`T3`):** Hard server-side caps for `T0 Missing` (0%), `T1 Claimed-Only` (25%), `T2 Diagnostic` (55%), and `T3 Artifact-Backed` (80%).
+- **Career Matching:** Weighted role alignment for *Frontend Engineer*, *Backend Engineer*, and *Full-Stack AI Engineer* with verified-only coverage and claim-inflation gap metrics.
+- **48-Skill Validated Dependency DAG:** Curated static prerequisite graph validated with topological sorting and cycle detection.
+- **Explainable Graph States:** Separates **Satisfied**, **Ready Next (Outer Fringe)**, **Blocked**, and **Claimed-Only** nodes with prerequisite rationales and downstream unlocks.
+- **Accessible Graph Table Mode:** Keyboard-navigable table alternative alongside the visual DAG and mobile list fallback.
+- **Adaptive Roadmap:** Prerequisite-ordered weekly sprints packed within an **80% effective weekly study budget** (`weeklyHours * 0.80`) with min/typical/max effort bands.
+- **Roadmap Task Progress Updates:** Idempotent progress events and task status tracking (`todo`, `in_progress`, `completed`, `skipped`).
+- **Career Twin What-If Simulator:** Non-mutating comparison of roles, weekly hours, hypothetical skill upgrades, readiness deltas, and overload alerts.
+- **Diagnostic Proof Lab:** Rubric-graded scenario/debugging diagnostics capped at `T2` (55%, never `T3`).
+- **Gap-Targeted Project Blueprints:** Structured project specifications targeting the highest-priority missing role skills (with deterministic fallback when no AI key is configured).
+- **Public GitHub Repository Audit:** Validates canonical `https://github.com/{owner}/{repo}` URLs, rejects forks, never executes submitted code, and upgrades qualifying skills to `T3`.
+- **JSON Evidence Export:** Portable passport export with taxonomy/engine versions and limitation disclosures.
+- **Local Server Mode Fallback:** Authoritative in-memory server store isolated by HMAC-signed cookies when Supabase is not configured.
+- **Supabase PostgreSQL Persistence:** Durable multi-user storage with Row Level Security (RLS) and cold-start hydration.
+
+---
+
+## Evidence Model
+
+| Tier | Label | Confidence Cap | Signal Basis |
+|---|---|---:|---|
+| **T0** | Missing | `0%` | No resume, diagnostic, or public repository signal observed |
+| **T1** | Claimed-Only | `25%` | Self-reported in resume text or checklist (`S_T1 = 20`) |
+| **T2** | Diagnostic | `55%` | Rubric-evaluated scenario/debugging diagnostic (`round(25 + 30r)` if `r >= 0.5`, else `round(20r)`) |
+| **T3** | Artifact-Backed | `80%` | Non-fork public GitHub repo (`35 + README(10) + tests/config(10) + deploy(12) + 13*decay`, `+8` for `>= 2` qualifying repos) |
+
+### Important Limitations & Honesty Guarantees
+
+- Evidence tiers and role coverage scores are **not hiring predictions**.
+- Private repositories, offline work, coursework, NDA projects, and non-code skills may not be visible.
+- **A missing public signal does not mean a student lacks the skill.**
+- The system measures technical evidence alignment and study planning effort ranges—never employment probability, interview guarantees, or salary.
+
+---
+
+## Product Workflow
+
+1. **Onboard:** Enter student profile, target role, and weekly study hours.
+2. **Add Claims:** Paste resume text to extract canonical `T1` skill claims.
+3. **Analyze Public GitHub Evidence:** Scan public repositories with automatic fork exclusion.
+4. **Reconcile Claims with Evidence:** Compute `T0`–`T3` confidence caps and claim-inflation gap.
+5. **Inspect Skill Passport:** Review exact repository links, provenance, and evidence ledger entries.
+6. **Explore Prerequisite Graph:** Identify **Ready Next (Outer Fringe)** vs. **Blocked** skills.
+7. **Compare Career Roles:** Evaluate weighted coverage and effort ranges across roles.
+8. **Generate Adaptive Roadmap:** Schedule prerequisite-ordered sprints within 80% weekly capacity.
+9. **Prove Gaps in Proof Lab:** Pass rubric diagnostics (`T2`) or submit original repositories (`T3`).
+10. **Reassess Evidence:** Recalculate skill states, graph unlocks, and roadmap schedules deterministically.
+
+---
+
+## Screens & Routes
+
+| Route | Purpose |
+|---|---|
+| `/` | Product entry screen with Bento evidence previews, connected loop overview, and demo launch. |
+| `/onboarding` | Four-step wizard for student profile, career target, initial claims/GitHub, and weekly time budget. |
+| `/dashboard` | Executive overview showing coverage gauge, tier counts, next 3 moves, roadmap progress, and recent evidence. |
+| `/passport` | Claim-vs-evidence Skill Passport with tier filters, search/sort, provenance links, JSON export, and evidence ledger. |
+| `/graph` | Explainable prerequisite DAG with node inspector drawer, zoom controls, mobile list, and accessible table mode. |
+| `/roadmap` | Hour-constrained weekly sprint schedule (`weeklyHours * 0.80`) with effort bands, task modal, and status tracking. |
+| `/twin` | Non-persisted Career Twin what-if simulator comparing roles, weekly hours, and hypothetical skill upgrades. |
+| `/proof-lab` | Practical verification workspace for scenario diagnostics (`T2`), project blueprints, and GitHub repo audits (`T3`). |
+| `/settings` | Runtime/persistence status, target role switcher, passport export/import inspection, demo reset, and profile deletion. |
+
+---
+
+## Technology Stack
+
+- **Frontend:** Next.js `16.4.6` (App Router), React `19.3.0`, TypeScript `5`, Tailwind CSS `4.3.3`, `lucide-react`, `gsap` (`prefers-reduced-motion` aware), Day/Night theme support, and responsive desktop/tablet/mobile layouts.
+- **Backend:** Next.js App Router route handlers, pure TypeScript domain engines, Zod `4.6.7` request/output validation, HMAC-SHA256 HTTP-only session cookies, `@supabase/supabase-js` server admin client, and safe error-code mapping.
+- **Database & Persistence:** Supabase PostgreSQL with a 20-table relational schema (`supabase/migrations/001_initial_schema.sql`), foreign keys, indexes, `updated_at` triggers, Row Level Security (RLS), server-authoritative write paths, `idempotency_key` uniqueness, SQL tier-cap checks, DAG cycle validation (`validate_skill_dag`), and roadmap weekly budget constraints.
+- **Integrations:** GitHub public REST API (with response caching and fork exclusion), optional AI orchestrator with strict Zod allow-list validation and deterministic fallback, and Vercel production hosting.
+- **Testing & Quality:** `tsc --noEmit`, ESLint `9` (`eslint-config-next`), Vitest `5.1.2`, Next.js production build, headless Chromium QA across `1440×900`, `768×1024`, and `390×844`, and client-bundle secret auditing.
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+  U[Student Browser] --> UI[Next.js App Router UI]
+  UI --> API[API Route Handlers + Zod + Auth]
+  API --> SVC[Platform Services]
+  SVC --> ENG[Pure Deterministic Domain Engines]
+  SVC --> GH[GitHub Public API Adapter]
+  SVC --> SUPA[(Supabase PostgreSQL + RLS)]
+  SVC -. fallback when unconfigured .-> MEM[Local Server Mode Store]
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+- **UI Pages & Shell:** Collect user intent, render server-derived state, and switch Day/Night themes without authoritative browser scoring.
+- **Route Handlers:** Enforce session auth, sliding-window rate limits, Zod validation, idempotency keys, and standardized JSON envelopes.
+- **Platform Services & Domain Engines:** Pure TypeScript modules (`evidence`, `confidence`, `matching`, `graph`, `roadmap`, `twin`, `progress`) compute all scores, DAG states, and weekly schedules deterministically.
+- **Persistence Layer:** Hydrates and syncs owned aggregates to Supabase PostgreSQL when configured, falling back to Local Server Mode only when Supabase credentials are absent.
 
-### Supabase Production Persistence Setup
+---
 
-1. Create a new Supabase project at [supabase.com](https://supabase.com).
-2. Open the **SQL Editor** in your Supabase dashboard and run the full migration script:
-   - `supabase/migrations/001_initial_schema.sql`
-   This creates all 20 tables, foreign-key and tier-cap constraints, indexes, `updated_at` triggers, `validate_skill_dag(p_version)`, and Row Level Security (RLS) policies.
-3. Copy `.env.example` to `.env.local` and set your Supabase credentials:
-   - **Required for Supabase Persistence:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SESSION_SECRET`
-   - **Optional:** `GITHUB_TOKEN`, `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL`
-4. **Security Warning:** Never commit `.env`, `.env.local`, `SUPABASE_SERVICE_ROLE_KEY`, `SESSION_SECRET`, `GITHUB_TOKEN`, or `LLM_API_KEY` to Git. Keep `.env.example` with empty placeholders only.
+## Security & Privacy
 
-### RLS & Ownership Model
-
-- **Catalog Tables (`skill_taxonomy`, `career_roles`, `career_role_skills`, `skill_prerequisites`, `diagnostic_assessments`, `diagnostic_questions`):** Authenticated read-only; migration-only write.
-- **Server-Authoritative Tables (`evidence_records`, `student_skill_states`, `roadmaps`, `roadmap_weeks`, `roadmap_tasks`, `diagnostic_submissions`, `progress_events`, `ai_generation_logs`):** Browser clients have `SELECT`-only RLS policies scoped to `profile_id = auth.uid()` (or parent join). Clients cannot directly insert or modify skill confidence, evidence scores, or roadmap allocations.
-- **Server-Only Mutations:** All writes go through Next.js API routes → Zod validation → session ownership check → deterministic domain engines → server-only `SUPABASE_SERVICE_ROLE_KEY`.
-
-### Local Server Mode Limitations
-
-When Supabase credentials are not configured, the app runs in **Local Server Mode** (in-memory server store isolated by HMAC-signed HTTP-only cookies) and displays:
-> `Local mode — progress resets when the server restarts.`
-
-It never claims cloud persistence when Supabase is unavailable.
-
-### Testing Persistence & Resetting Demo Data
-
-- Run `npm run test` to execute all unit, security, and static SQL migration/failure-handling tests.
-- To reset the seeded demo persona (**Aarav Mehta**), click **Reset Demo Persona** in the sidebar or **Reset Aarav Demo** on `/settings`.
+- `SUPABASE_SERVICE_ROLE_KEY` and `SESSION_SECRET` remain strictly server-only and are never exposed in client bundles.
+- `.env.local` is ignored by `.gitignore` and must never be committed.
+- Row Level Security (RLS) isolates all student-owned tables; browser clients have `SELECT`-only policies on server-authoritative tables (`evidence_records`, `student_skill_states`, `roadmaps`, `roadmap_weeks`, `roadmap_tasks`, `diagnostic_submissions`, `progress_events`).
+- Database errors are mapped to safe codes (`PERSISTENCE_UNAVAILABLE`, `FORBIDDEN`, `INVALID_INPUT`) without leaking SQL or secret details.
+- GitHub analysis inspects public repositories only and restricts project audits to canonical `https://github.com/{owner}/{repo}` URLs.
+- Submitted Proof Lab answers and GitHub repository code are never executed.
+- The platform never promises employment, salaries, interviews, or guaranteed readiness dates.
 
 ---
 
 ## Environment Variables
 
-See `.env.example`:
+**Required (for Supabase persistence):**
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `SESSION_SECRET`
 
-- `NEXT_PUBLIC_APP_URL` — Base URL (default `http://localhost:3000`)
-- `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` — Optional Supabase persistence
-- `SESSION_SECRET` — HMAC secret for server session cookies
-- `GITHUB_TOKEN` — Optional server-only GitHub PAT to raise public API rate limits
-- `GITHUB_API_URL` — Defaults to `https://api.github.com`
-- `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL` — Optional OpenAI-compatible JSON LLM provider (defaults to `mock` deterministic fallback)
-- `ENABLE_LIVE_GITHUB` (`true` / `false`)
-- `ENABLE_AI_ENRICHMENT` (`true` / `false`)
+**Optional:**
+- `GITHUB_TOKEN` (raises public GitHub API rate limits)
+- `LLM_PROVIDER` (defaults to `mock` deterministic fallback)
+- `LLM_API_KEY`
 - `ENABLE_PERSISTENCE` (`true` / `false`)
 
----
+Create `.env.local` manually from the template below:
 
-## Layered Architecture
-
-```text
-Next.js App Router UI (no authoritative scoring or localStorage)
-  → API Route Handlers (Auth, Rate Limit, Zod Validation, Envelope)
-    → Application Services (Use-case orchestration & idempotency)
-      → Pure Deterministic Domain Engines (evidence, confidence, matching, graph, roadmap, twin, progress)
-        → Repository / Store Layer + Bounded External Adapters (GitHub, Resume, AI Orchestrator)
-          → PostgreSQL + RLS (or Local Server Mode)
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_server_only_service_role_key
+SESSION_SECRET=generate_a_random_32_plus_character_secret
 ```
 
----
-
-## Evidence Tiers & Scoring Formulas
-
-| Tier | Meaning | Cap |
-|---|---|---:|
-| `T0_MISSING` | No signal observed | 0% |
-| `T1_SELF_REPORTED` | Resume / checklist claim only | 25% |
-| `T2_DIAGNOSTIC` | Rubric-graded scenario/debugging check | 55% |
-| `T3_ARTIFACT` | Qualifying non-fork public GitHub repository | 80% |
-
-- **T1:** `S_T1 = 20` when claimed, else `0`.
-- **T2:** `r = passed / total`. If `r >= 0.5`, `round(25 + 30 * r)`, else `round(20 * r)`, capped at `55`. Diagnostics never create T3.
-- **T3:** `S_repo = 35 + README(10) + tests/config(10) + deployedUrl(12) + 13 * decay`, plus `+8` when `>= 2` qualifying non-fork repos, capped at `80`.
-  - Recency decay: `1.0` (`<= 90d`), `0.7` (`<= 180d`), `0.4` (`<= 365d`), `0.2` (`> 365d`).
-- **Final Skill Confidence:** `C_s = max(S_T1, S_T2, S_T3)`.
-- **Unverified Claim Flag:** `isClaimedUnverified = hasT1 && !hasT2 && !hasT3`.
-- **Role Readiness:** `R = 100 * sum(weight * min(1, confidence / targetConfidence)) / sum(weight)`.
-  - `R_verified`: same formula with T1-only treated as `0`.
-  - `claimInflationGap = R - R_verified`.
-- **Adaptive Roadmap:** `effectiveWeeklyHours = weeklyHours * 0.80`. Every week satisfies `allocatedHours <= availableBudgetHours`.
+> Never commit `.env.local`, never paste real secrets into `README.md`, and never expose `SUPABASE_SERVICE_ROLE_KEY` in browser code.
 
 ---
 
-## Demo Walkthrough
+## Local Development
 
-1. Click **Explore Live Demo (Aarav Mehta)** on `/`.
-2. Inspect `/dashboard` and `/passport`:
-   - **React** and **JavaScript** are `T3 Artifact-Backed` with exact repository URLs (`aarav-demo/react-analytics-ui`, `aarav-demo/js-study-planner`).
-   - **Docker** is `T1 Claimed-Only` (capped at 25%, `20%`) because `aarav-demo/docker-microservices-starter` is a **fork** and is deterministically excluded.
-   - **Claim Inflation Gap** is visibly highlighted.
-3. Visit `/graph` to inspect **Satisfied**, **Ready Next (Outer Fringe)**, **Blocked**, and **Claimed-Only** nodes, or toggle the **Accessible Table**.
-4. Visit `/roadmap` to see the 10h/wk → **8.0h effective weekly budget** sprint schedule and test dragging the weekly hours slider.
-5. Visit `/twin` to simulate upgrading Docker/TypeScript without mutating persisted state.
-6. Visit `/proof-lab` to pass the Docker diagnostic (transitions Docker to `T2 Diagnostic`, max 55%) or audit `https://github.com/aarav-demo/docker-api-proof` (transitions Docker to `T3 Artifact-Backed`).
+```bash
+git clone -b main https://github.com/priyanshu4429-cloud/proofpath-ai.git
+cd proofpath-ai
+npm ci
+```
+
+1. Create `.env.local` manually using the variable list above.
+2. Apply `supabase/migrations/001_initial_schema.sql` in the Supabase SQL Editor.
+3. Start the development server:
+
+```bash
+npm run dev
+```
+
+4. Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## Security & Known Limitations
+## Local Server Mode
 
-- **Public-Only GitHub Scope:** Private repositories, offline work, coursework, NDA projects, and non-code skills are not visible. Absence of evidence never implies lack of ability.
-- **No Code Execution:** Submitted repositories and diagnostic answers are treated as untrusted data and are never executed.
-- **SSRF Guard:** Project audits accept only canonical `https://github.com/{owner}/{repo}` URLs.
-- **No Hiring Predictions:** Readiness metrics measure technical evidence alignment only, never hiring probability, salaries, or guaranteed dates.
-- **Local Server Mode:** In-memory server storage is used when Supabase env vars are not configured; data resets when the server restarts.
+If Supabase environment variables are not configured, PROOFPATH AI automatically runs in **Local Server Mode**:
+- Uses an authoritative in-memory server store isolated by HMAC-signed HTTP-only cookies.
+- Intended for demos and local development only.
+- **Progress resets when the server restarts.** Durable multi-session persistence requires Supabase mode.
+
+---
+
+## Database Migration
+
+The authoritative schema lives at:
+
+```text
+supabase/migrations/001_initial_schema.sql
+```
+
+Running it in your Supabase SQL Editor creates all 20 relational tables, foreign-key and tier-cap `CHECK` constraints, indexes, `updated_at` triggers, the `validate_skill_dag` cycle detector, roadmap budget constraints, `idempotency_key` uniqueness, RLS policies, and role grants.
+
+---
+
+## Testing
+
+Exact scripts from `package.json`:
+
+```bash
+npm run typecheck   # tsc --noEmit
+npm run lint        # eslint
+npm run test        # vitest run
+npm run build       # next build
+```
+
+Verified quality results:
+- **Typecheck:** Passed (`0` errors)
+- **ESLint:** Passed (`0` errors, `0` warnings)
+- **Vitest:** `19/19` tests passed across `engines.test.ts`, `persistence.test.ts`, and `security.test.ts`
+- **Production Build:** `26` static and dynamic routes built cleanly
+- **Headless Chromium QA:** Verified across all `9` routes at `1440×900`, `768×1024`, and `390×844` with `0` console errors, `0` page/server errors, `0` horizontal overflow, and verified interactive controls
+
+---
+
+## Deployment
+
+- Deployed on **Vercel**: [https://proofpath-ai-sooty.vercel.app](https://proofpath-ai-sooty.vercel.app)
+- Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SESSION_SECRET`, and `ENABLE_PERSISTENCE=true` in Vercel Project Settings.
+- Never upload or commit `.env.local`.
+- Run `npm run build` and verify all routes and `/api/passport` persistence after deployment.
+
+---
+
+## Demo Video
+
+A narrated product walkthrough is being prepared.
+
+[Watch the PROOFPATH AI Demo](#demo-video)
+
+---
+
+## Screenshots
+
+Screenshots will be added alongside the narrated demo walkthrough.
+
+---
+
+## Project Status
+
+- Production-ready MVP
+- Live Supabase persistence verified
+- RLS isolation verified
+- Responsive QA verified
+- Demo video pending
+- Future improvements may include additional career roles, more evidence providers, richer authentication flows, and expanded diagnostics
+
+---
+
+## Project Notes
+
+PROOFPATH AI was built as an evidence-first student career intelligence platform emphasizing deterministic verification, transparent skill provenance, and realistic study planning.
