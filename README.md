@@ -2,9 +2,15 @@
 
 > **Build proof, not promises.**
 
+## Live Product & Demo
+
+- **Live Website:** [Open PROOFPATH AI](https://proofpath-ai-sooty.vercel.app)
+- **Live Proof Lab:** [Try Proof Lab](https://proofpath-ai-sooty.vercel.app/proof-lab)
+- **Narrated Demo Video:** [Watch the PROOFPATH AI Demo on Google Drive](https://drive.google.com/drive/folders/1LRbuqOPtOCrgQ54Zja2m45P5QnkznM3N)
+
 PROOFPATH AI is an evidence-based AI career development platform that reconciles self-reported career claims with public GitHub evidence, rubric-checked diagnostics, curated prerequisite dependencies, and realistic, hour-constrained study roadmaps.
 
-[Live Demo](https://proofpath-ai-sooty.vercel.app) · [GitHub Repository](https://github.com/priyanshu4429-cloud/proofpath-ai) · [Watch the PROOFPATH AI Demo](#demo-video)
+[Live Demo](https://proofpath-ai-sooty.vercel.app) · [GitHub Repository](https://github.com/priyanshu4429-cloud/proofpath-ai) · [Watch Demo](https://drive.google.com/drive/folders/1LRbuqOPtOCrgQ54Zja2m45P5QnkznM3N)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000000?style=flat-square&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -106,9 +112,9 @@ Students enter their profile, career goals, weekly study hours, resume claims, a
 ## Technology Stack
 
 - **Frontend:** Next.js `16.4.6` (App Router), React `19.3.0`, TypeScript `5`, Tailwind CSS `4.3.3`, `lucide-react`, `gsap` (`prefers-reduced-motion` aware), Day/Night theme support, and responsive desktop/tablet/mobile layouts.
-- **Backend:** Next.js App Router route handlers, pure TypeScript domain engines, Zod `4.6.7` request/output validation, HMAC-SHA256 HTTP-only session cookies, `@supabase/supabase-js` server admin client, and safe error-code mapping.
-- **Database & Persistence:** Supabase PostgreSQL with a 20-table relational schema (`supabase/migrations/001_initial_schema.sql`), foreign keys, indexes, `updated_at` triggers, Row Level Security (RLS), server-authoritative write paths, `idempotency_key` uniqueness, SQL tier-cap checks, DAG cycle validation (`validate_skill_dag`), and roadmap weekly budget constraints.
-- **Integrations:** GitHub public REST API (with response caching and fork exclusion), optional AI orchestrator with strict Zod allow-list validation and deterministic fallback, and Vercel production hosting.
+- **Backend & Domain Engines:** Next.js App Router route handlers, Zod `4.6.7` request/output validation, HMAC-signed session handling (HTTP-only cookies), Deterministic evidence scoring engine, Skill dependency DAG, Adaptive roadmap engine, Career Twin simulation, and Proof Lab diagnostic and blueprint generation.
+- **Database & Security:** Supabase PostgreSQL with a 20-table relational schema (`supabase/migrations/001_initial_schema.sql`), foreign keys, indexes, `updated_at` triggers, Supabase Row Level Security (RLS), server-authoritative write paths, `idempotency_key` uniqueness, SQL tier-cap checks, DAG cycle validation (`validate_skill_dag`), and safe persistence error mapping.
+- **Integrations & Hosting:** GitHub public repository analysis (REST API with response caching and fork exclusion), optional AI orchestrator with strict Zod allow-list validation and deterministic fallback, and Vercel production hosting.
 - **Testing & Quality:** `tsc --noEmit`, ESLint `9` (`eslint-config-next`), Vitest `5.1.2`, Next.js production build, headless Chromium QA across `1440×900`, `768×1024`, and `390×844`, and client-bundle secret auditing.
 
 ---
@@ -244,9 +250,15 @@ Verified quality results:
 
 ## Demo Video
 
-A narrated product walkthrough is being prepared.
+Watch the professional narrated walkthrough of the original live PROOFPATH AI product:
 
-[Watch the PROOFPATH AI Demo](#demo-video)
+[Watch the PROOFPATH AI Demo on Google Drive](https://drive.google.com/drive/folders/1LRbuqOPtOCrgQ54Zja2m45P5QnkznM3N)
+
+The approximately 1.5–2 minute demo covers:
+
+Landing → Dashboard → Skill Passport → Skill Graph → Adaptive Roadmap → Career Twin → Proof Lab → Final CTA
+
+The demo uses the original live PROOFPATH AI webpage, English professional narration, 16:9 presentation format, and no background music.
 
 ---
 
@@ -262,7 +274,8 @@ Screenshots will be added alongside the narrated demo walkthrough.
 - Live Supabase persistence verified
 - RLS isolation verified
 - Responsive QA verified
-- Demo video pending
+- Professional narrated demo video available
+- Live Vercel deployment available
 - Future improvements may include additional career roles, more evidence providers, richer authentication flows, and expanded diagnostics
 
 ---
@@ -270,3 +283,11 @@ Screenshots will be added alongside the narrated demo walkthrough.
 ## Project Notes
 
 PROOFPATH AI was built as an evidence-first student career intelligence platform emphasizing deterministic verification, transparent skill provenance, and realistic study planning.
+
+---
+
+## Quick Access
+
+- [Open the live PROOFPATH AI website](https://proofpath-ai-sooty.vercel.app)
+- [Open the live Proof Lab](https://proofpath-ai-sooty.vercel.app/proof-lab)
+- [Watch the narrated demo video](https://drive.google.com/drive/folders/1LRbuqOPtOCrgQ54Zja2m45P5QnkznM3N)
