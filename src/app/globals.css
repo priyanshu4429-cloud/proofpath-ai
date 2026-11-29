@@ -12,6 +12,73 @@
   --accent-red: #f87171;
 }
 
+html.light {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --border-subtle: #cbd5e1;
+}
+
+html.light body,
+html.light .bg-\[\#080c14\],
+html.light .bg-\[\#060911\] {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html.light .bg-\[\#0b101b\],
+html.light .bg-\[\#0b101b\]\/95,
+html.light .bg-\[\#0e1523\],
+html.light .bg-\[\#0e1523\]\/90,
+html.light .bg-\[\#0e1523\]\/95,
+html.light .bg-\[\#060911\]\/80,
+html.light .bg-\[\#060911\]\/90 {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+html.light .bento-card {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .text-white {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-100,
+html.light .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html.light .text-slate-300,
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .border-slate-800,
+html.light .border-slate-800\/80,
+html.light .border-white\/10 {
+  border-color: #cbd5e1 !important;
+}
+
+html.light .text-lime-400,
+html.light .text-lime-300 {
+  color: #3f6212 !important;
+}
+
+html.light .text-sky-400,
+html.light .text-sky-300 {
+  color: #0369a1 !important;
+}
+
+html.light .text-amber-400,
+html.light .text-amber-300 {
+  color: #b45309 !important;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -27,6 +94,25 @@ body {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bento-card {
+  background: linear-gradient(180deg, rgba(16, 24, 39, 0.92) 0%, rgba(10, 15, 26, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.bento-card:hover {
+  border-color: rgba(163, 230, 53, 0.35);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.07) inset, 0 18px 40px -15px rgba(163, 230, 53, 0.12);
 }
 
 @keyframes fadeInUp {
